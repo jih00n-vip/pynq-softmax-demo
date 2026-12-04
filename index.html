@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PYNQ-Z2 채팅 시연</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#182840;font:16px system-ui,sans-serif}main{max-width:800px;margin:6vh auto;padding:24px}section{background:white;border-radius:18px;padding:24px}h1{margin:0 0 8px}p{margin:0 0 18px;color:#495970}#log{min-height:250px;max-height:50vh;overflow:auto;border-top:1px solid #dbe2ec;padding:14px 0}article{background:#edf4ff;padding:10px 14px;margin:0 0 10px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;padding:12px;border:1px solid #8293a7;border-radius:9px;font:inherit}button{background:#174da1;color:white;border:0;border-radius:9px;padding:11px 14px;font:inherit;cursor:pointer}button:disabled{opacity:.55}
+</style>
+<main><section><h1>PYNQ-Z2 채팅 시연</h1><p>문장 입력 · 공개 데모 · 저장된 FPGA 실측 기록</p>
+<div id="log" role="log" aria-live="polite"></div>
+<button id="run" type="button">실측 기록 보기</button>
+<form id="send"><input id="message" aria-label="문장 입력" placeholder="예: 철수는 사과를 먹었다" required><button>전송</button></form>
+</section></main>
+<script>
+const log=document.querySelector('#log'), input=document.querySelector('#message'), run=document.querySelector('#run');
+function add(text){const item=document.createElement('article');item.textContent=text;log.append(item);log.scrollTop=log.scrollHeight;}
+document.querySelector('#send').addEventListener('submit', event=>{
+  event.preventDefault();const text=input.value.trim();if(!text)return;
+  add('나: '+text);add('토큰 미리보기 · '+text.split(/\s+/).slice(0,4).join(' / '));input.value='';
+});
+run.addEventListener('click',()=>add(['저장된 PYNQ-Z2 FPGA 실측 기록', ...[-16,-8,0,8,16].map((v,i)=>'입력 '+v+' → 원시 출력 '+[0,0,1,0,0][i]+' | Valid=1 Done=1'),'기존 시험 비교 결과: MATCH'].join('\n')));
+add('문장을 입력해 공백 기준 토큰을 확인하거나, 저장된 보드 시험 결과를 보세요.');
+</script>
